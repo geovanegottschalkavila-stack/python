@@ -1,12 +1,10 @@
-def verificar_e_par(num):
-    if num % 2 == 0:
-        return True
+def verificar_maior(n1, n2):
+    if n1 > n2:
+        return "primeiro maior"
     else:
-        return False
+        return "segundo maior"
 
-numero = int(input("Digite um valor pra saber se é par: "))
+numero1 = int(input("Digite pra saber o maior:"))
+numero2 = int(input("Digite pra saber o maior:"))
 
-if verificar_e_par(numero):
-    print("É par")
-else:
-    print("É impar")
+print(verificar_maior(numero1 , numero2))
