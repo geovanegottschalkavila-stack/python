@@ -1,24 +1,18 @@
-def formatar_nome(contato):
-    nome = contato["nome"]
-    email = contato["email"]
-    return f"Nome: {nome} | E-mail:{email}"
+def criar_usuarios():
+    return {
+        1: {"nome": "Ana", "email": "Ana.beatriz@gmail.com"},
+        2: {"nome": "Carlos", "email": "carlos.souza@gmail.com"},
+        3: {"nome": "Marina", "email": "marina@exemplo.com"}
+    }
 
-usuario = {
-    "nome" : "Ana",
-    "email" : "Ana.goncalves@gmail.com"
-}
+def formatar_contato(contato):
+    return f"nome: {contato['nome']} | email: {contato['email']}"
 
+def exibir_contatos(dicionario_usuarios):
+    resultado = ""
+    for usuario in dicionario_usuarios.values():
+        resultado += formatar_contato(usuario) + "\n"
+    print(resultado.strip())
 
-usuario2 = {
-    "nome" : "Douglas",
-    "email" : "douglas.weiland@gmail.com"
-}
-
-usuario3 = {
-    "nome" : "Rafaél",
-    "email" : "rafael.silva@gmail.com"
-}
-
-print(formatar_nome(usuario))
-print(formatar_nome(usuario2))
-print(formatar_nome(usuario3))
+usuarios = criar_usuarios()
+exibir_contatos(usuarios)
