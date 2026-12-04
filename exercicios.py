@@ -1,10 +1,12 @@
-def verificar_maior(n1, n2):
-    if n1 > n2:
-        return "primeiro maior"
-    else:
-        return "segundo maior"
+def formatar_nome(contato):
+    nome = contato["nome"]
+    email = contato["email"]
+    return f"Nome: {nome} | E-mail:{email}"
 
-numero1 = int(input("Digite pra saber o maior:"))
-numero2 = int(input("Digite pra saber o maior:"))
+usuario = {
+    "nome" : "Ana",
+    "email" : "Ana.goncalves@gmail.com"
+}
 
-print(verificar_maior(numero1 , numero2))
+informação = formatar_nome(usuario)
+print(informação)
