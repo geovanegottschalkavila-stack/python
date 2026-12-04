@@ -1,18 +1,11 @@
-def criar_usuarios():
-    return {
-        1: {"nome": "Ana", "email": "Ana.beatriz@gmail.com"},
-        2: {"nome": "Carlos", "email": "carlos.souza@gmail.com"},
-        3: {"nome": "Marina", "email": "marina@exemplo.com"}
-    }
+def esta_crescente(lista):
+    for i in range(len(lista) - 1):
+        if lista[i] > lista[i + 1]:
+            return False
+    return True
 
-def formatar_contato(contato):
-    return f"nome: {contato['nome']} | email: {contato['email']}"
-
-def exibir_contatos(dicionario_usuarios):
-    resultado = ""
-    for usuario in dicionario_usuarios.values():
-        resultado += formatar_contato(usuario) + "\n"
-    print(resultado.strip())
-
-usuarios = criar_usuarios()
-exibir_contatos(usuarios)
+print(esta_crescente([1, 2, 3, 4]))      # True
+print(esta_crescente([1, 2, 2, 5]))      # True (valores iguais mantêm ordem crescente não decrescente)
+print(esta_crescente([1, 5, 3, 8]))      # False (5 é maior que 3)
+print(esta_crescente([]))               # True (lista vazia é considerada ordenada)
+print(esta_crescente([10]))             # True (lista com 1 elemento já está ordenada)
