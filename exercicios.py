@@ -1,11 +1,14 @@
-def esta_crescente(lista):
-    for i in range(len(lista) - 1):
-        if lista[i] > lista[i + 1]:
-            return False
-    return True
+class pessoa:
+    def __init__(self, nome: str, idade: int):
+        self.nome = nome
+        self.idade = idade
 
-print(esta_crescente([1, 2, 3, 4]))      # True
-print(esta_crescente([1, 2, 2, 5]))      # True (valores iguais mantêm ordem crescente não decrescente)
-print(esta_crescente([1, 5, 3, 8]))      # False (5 é maior que 3)
-print(esta_crescente([]))               # True (lista vazia é considerada ordenada)
-print(esta_crescente([10]))             # True (lista com 1 elemento já está ordenada)
+    def apresentar(self):
+        print(f"Olá meu nome é {self.nome} e tenho {self.idade} anos!!")
+
+nome = input("Digite o seu nome: ")
+idade = int(input("Digite sua idade: "))
+
+pessoa = pessoa(nome, idade)
+
+pessoa.apresentar()
